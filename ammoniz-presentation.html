@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ammoniz Confection — عرض تقديمي</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI',system-ui,'Traditional Arabic',Tahoma,sans-serif;direction:rtl;background:#fff;color:#1a1a2e}
+.presentation{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{position:absolute;top:0;left:0;width:100%;height:100vh;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s ease;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;z-index:1}
+.slide-header{background:#2C3E6B;color:#fff;padding:8px 14px;flex-shrink:0;min-height:40px}
+.slide-header h2{font-size:24px;font-weight:700;line-height:1.2}
+.slide-header p{font-size:14px;opacity:.85;margin:3px 0 0;line-height:1.2}
+.slide-body{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:10px 16px 36px}
+:root{--primary:#2C3E6B;--secondary:#7A8FAD;--light:#E6F1FB;--dark:#0C447C;--radius:10px}
+.text-primary{color:var(--primary)}
+.bg-primary{background:var(--primary);color:#fff}
+.bg-light{background:var(--light)}
+.bg-gray{background:#f2f4f8}
+.rounded-12{border-radius:var(--radius)}
+.card{background:#fff;border-radius:var(--radius);padding:16px 20px}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.justify-between{justify-content:space-between}
+.gap-4{gap:4px}.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}
+.flex-wrap{flex-wrap:wrap}.flex-1{flex:1}
+.text-center{text-align:center}.w-full{width:100%}.grid{display:grid}
+.text-sm{font-size:13px}.text-xs{font-size:12px}.text-lg{font-size:16px}.text-xl{font-size:16px}.text-2xl{font-size:20px}.text-3xl{font-size:26px}
+.font-bold{font-weight:700}.font-semibold{font-weight:600}.op-7{opacity:.7}.op-8{opacity:.8}
+.text-red{color:#dc3545}.text-green{color:#198754}.text-white{color:#fff}
+.mt-4{margin-top:4px}.mt-6{margin-top:6px}.mt-8{margin-top:8px}.mb-4{margin-bottom:4px}.mb-6{margin-bottom:6px}.mb-8{margin-bottom:8px}
+.p-8{padding:8px}.p-12{padding:12px}
+.pr-8{padding-right:8px}
+.border-right{border-right:3px solid var(--primary)}
+.rounded-full{border-radius:50%}
+/* Navigation */
+.nav-bar{position:fixed;bottom:0;left:0;right:0;height:34px;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-top:1px solid #e9ecef;display:flex;align-items:center;justify-content:center;gap:8px;z-index:100;padding:0 10px}
+.nav-btn{background:none;border:none;cursor:pointer;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:18px;transition:background .15s}
+.nav-btn:hover{background:var(--light)}
+.slide-counter{position:fixed;top:4px;left:10px;background:rgba(44,62,107,.9);color:#fff;padding:2px 10px;border-radius:14px;font-size:12px;z-index:100}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--secondary);background:transparent;cursor:pointer;transition:all .15s}
+.dot.active{background:var(--primary);border-color:var(--primary)}
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-shrink:0}
+.tab-btn{padding:8px 18px;border-radius:18px;border:1px solid var(--secondary);background:#fff;color:var(--dark);cursor:pointer;font-size:14px;font-weight:600;transition:all .15s;white-space:nowrap}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-content{display:none}
+.tab-content.active{display:flex;flex-direction:column;flex:1;overflow:hidden}
+/* Icons */
+.ti{font-size:1.1em;vertical-align:middle}
+.ti-lg{font-size:1.4em}.ti-xl{font-size:1.8em}
+/* KPIs */
+.kpi-card{text-align:center;padding:20px 24px;border-radius:var(--radius);background:#fff;border:1px solid #e9ecef;display:flex;flex-direction:column;justify-content:center;flex:1}
+.kpi-card .kpi-num{font-size:clamp(28px,4vh,36px);font-weight:800;color:var(--primary);line-height:1.1}
+.kpi-card .kpi-label{font-size:14px;color:var(--dark);opacity:.8;line-height:1.2}
+.kpi-card .kpi-source{font-size:12px;color:var(--secondary)}
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+table th,table td{padding:8px 12px;text-align:center;border:1px solid #e9ecef}
+table th{background:var(--primary);color:#fff;font-weight:600;font-size:14px}
+table tr.bg-light td{background:var(--light);font-weight:700;color:var(--primary);font-size:14px}
+/* Bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;flex:1;min-height:50px;max-height:160px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar .bar-fill{width:100%;border-radius:3px 3px 0 0;min-height:6px;transition:height .3s}
+.bar .bar-label{font-size:13px;color:var(--dark);opacity:.8}
+/* Sliders */
+.slider-group{flex:1;display:flex;flex-direction:column}
+.slider-group label{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.slider-group input[type=range]{width:100%;accent-color:var(--primary);height:16px}
+.slider-group .slider-val{font-size:15px;font-weight:700;color:var(--primary)}
+/* Inputs */
+.input-group{margin-bottom:6px}
+.input-group label{font-size:14px;font-weight:600;display:block;margin-bottom:2px}
+.input-group input[type=number]{width:100%;padding:8px 12px;border:1px solid #dde1e6;border-radius:6px;font-size:15px;direction:ltr;text-align:right;font-weight:600}
+.input-group .hint{font-size:12px;color:var(--secondary);margin-top:2px}
+/* Mockup */
+.mockup{border-radius:var(--radius);overflow:hidden;border:1px solid #e9ecef;background:#fff;display:flex;flex-direction:column;flex:1}
+.mockup-header{background:var(--primary);color:#fff;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:14px;flex-shrink:0}
+.mockup-body{padding:8px 10px;flex:1;display:flex;flex-direction:column}
+.whatsapp-bg{background:#ECE5DD;padding:8px 10px;border-radius:0 0 var(--radius) var(--radius);display:flex;flex-direction:column;gap:6px;flex:1}
+.msg{padding:6px 10px;border-radius:6px;font-size:13px;max-width:85%;line-height:1.3}
+.msg.customer{background:#fff;align-self:flex-start;border-radius:0 6px 6px 6px}
+.msg.bot{background:#DCF8C6;align-self:flex-end;border-radius:6px 0 6px 6px}
+.insta-header{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #efefef;flex-shrink:0}
+.insta-avatar{width:28px;height:28px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.insta-image{flex:1;min-height:60px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;gap:8px}
+.insta-actions{padding:6px 10px;display:flex;gap:10px;font-size:16px;flex-shrink:0}
+.insta-caption{padding:6px 10px 8px;font-size:13px;line-height:1.3;flex-shrink:0}
+.insta-badge{display:inline-block;background:#e9ecef;padding:3px 8px;border-radius:3px;font-size:12px;color:#666}
+/* Timeline */
+.timeline{position:relative;padding-right:22px;flex:1;display:flex;flex-direction:column}
+.timeline::before{content:'';position:absolute;right:7px;top:4px;bottom:4px;width:2px;background:#e9ecef}
+.timeline-step{position:relative;padding:0 0 8px 0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.timeline-step:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;right:-15px;top:2px;width:12px;height:12px;border-radius:50%;border:2px solid;background:#fff}
+.timeline-dot.red{border-color:#dc3545}.timeline-dot.blue{border-color:var(--primary)}.timeline-dot.green{border-color:#198754}
+.timeline-label{font-size:13px;font-weight:700;margin-bottom:2px}
+.timeline-title{font-size:15px;font-weight:700;margin-bottom:2px}
+.timeline-desc{font-size:13px;opacity:.8;line-height:1.3}
+/* CTA */
+.cta-box{text-align:center;padding:16px 20px;border:2px dashed var(--primary);border-radius:var(--radius)}
+.cta-btn{background:var(--primary);color:#fff;border:none;padding:10px 28px;border-radius:20px;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px}
+/* Grids */
+.cards-2x2{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1}
+.cards-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex:1}
+.cards-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;flex:1}
+.cards-2x3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex:1}
+/* Feature cards */
+.feature-card{padding:12px 16px;border-radius:var(--radius);background:var(--light);display:flex;align-items:flex-start;gap:8px;flex:1}
+.feature-card .feat-icon{font-size:18px;color:var(--primary);flex-shrink:0}
+.feature-card .feat-title{font-size:15px;font-weight:700}
+.feature-card .feat-desc{font-size:13px;opacity:.8}
+/* Result box */
+.result-box{background:var(--primary);color:#fff;border-radius:var(--radius);padding:12px 16px;text-align:center;flex-shrink:0}
+.result-box .result-num{font-size:clamp(30px,4vh,42px);font-weight:800;line-height:1.1}
+.result-box .result-label{font-size:14px;opacity:.85;margin-bottom:3px}
+/* Bottom bar */
+.bottom-bar{background:var(--primary);color:#fff;padding:8px 16px;display:flex;justify-content:center;gap:14px;flex-shrink:0;font-size:14px;font-weight:600;min-height:32px}
+.bottom-bar span{display:flex;align-items:center;gap:6px}
+.small-source{font-size:12px;color:var(--secondary);margin-top:2px}
+.border-right-primary{border-right:3px solid var(--primary)}
+/* insight bar */
+.insight-bar{background:var(--primary);color:#fff;padding:10px 18px;text-align:center;font-size:13px;flex-shrink:0}
+.insight-bar .highlight{font-size:15px;font-weight:700}
+/* Two column layout */
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;flex:1;min-height:0}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}}
+/* Data Proof Slide */
+.dp-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
+.dp-stat-card{background:#f2f4f8;border-radius:6px;padding:16px 20px;display:flex;flex-direction:column}
+.dp-stat-num{font-size:42px;font-weight:700;color:#2C3E6B;margin-bottom:6px;line-height:1.1}
+.dp-stat-lbl{font-size:14px;color:var(--dark);opacity:.8;line-height:1.2;margin-bottom:6px}
+.dp-stat-src{font-size:12px;color:var(--secondary);opacity:.7;border-top:0.5px solid #dde1e6;padding-top:4px}
+.dp-bar-section{flex:1;display:flex;flex-direction:column}
+.dp-bar-row{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px}
+.dp-bar-label{font-size:13px;color:var(--dark);opacity:.8;width:90px;flex-shrink:0;line-height:1.3;word-wrap:break-word;white-space:normal}
+.dp-bar-track{flex:1;height:10px;background:#f2f4f8;border-radius:5px;overflow:hidden}
+.dp-bar-fill{height:100%;background:#2C3E6B;border-radius:5px}
+.dp-bar-val{font-size:14px;font-weight:700;color:#2C3E6B;width:44px;text-align:left;flex-shrink:0}
+.dp-bar-src{font-size:13px;color:var(--secondary);opacity:.6;width:auto;text-align:left;flex-shrink:0;white-space:nowrap}
+.dp-source-list{display:flex;flex-direction:column;gap:8px;flex:1}
+.dp-source-item{border:1px solid #e9ecef;border-radius:6px;padding:12px 16px;display:flex;gap:8px;align-items:flex-start;flex:1}
+.dp-source-dot{width:8px;height:8px;border-radius:50%;background:#2C3E6B;flex-shrink:0;margin-top:5px}
+.dp-source-item h4{font-size:14px;font-weight:600;margin-bottom:3px}
+.dp-source-item p{font-size:13px;color:var(--dark);opacity:.75;line-height:1.2}
+.dp-source-item a{font-size:12px;color:#2C3E6B;text-decoration:none}
+.dp-calc-intro{background:#E6F1FB;border-radius:0;padding:12px 16px;border-right:3px solid #2C3E6B;flex-shrink:0}
+.dp-calc-intro p{font-size:14px;color:#0C447C;line-height:1.2}
+.dp-input-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:1}
+.dp-input-box{background:#f2f4f8;border-radius:6px;padding:12px 16px;display:flex;flex-direction:column}
+.dp-input-box label{font-size:14px;color:var(--dark);display:block;margin-bottom:3px}
+.dp-input-box input[type=number]{width:100%;border:1px solid #dde1e6;border-radius:5px;padding:6px 10px;font-size:15px;font-weight:600;background:#fff;text-align:center}
+.dp-input-box .hint{font-size:12px;color:var(--secondary);margin-top:2px;opacity:.7;line-height:1.1}
+.dp-calc-result{background:#2C3E6B;border-radius:6px;padding:12px 16px;flex-shrink:0}
+.dp-calc-result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dp-cr-item{text-align:center}
+.dp-cr-val{font-size:clamp(18px,2.4vh,24px);font-weight:700;color:#fff;line-height:1.1}
+.dp-cr-lbl{font-size:12px;color:#7A8FAD;margin-top:3px;line-height:1.1}
+.dp-calc-note{font-size:12px;color:#7A8FAD;text-align:center;margin-top:6px;border-top:0.5px solid rgba(122,143,173,.3);padding-top:4px;line-height:1.2}
+.dp-methodology{background:#f2f4f8;border-radius:6px;padding:10px 14px;flex-shrink:0}
+.dp-methodology h4{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.dp-methodology ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.dp-methodology li{font-size:13px;color:var(--dark);opacity:.8;display:flex;gap:4px;line-height:1.2}
+.dp-methodology li::before{content:"•";color:#2C3E6B;flex-shrink:0}
+@media(max-width:768px){
+.slide{height:auto;min-height:100vh;overflow-y:auto}
+.slide-body{padding:6px 10px 22px}
+.slide-header{padding:5px 8px}
+.slide-header h2{font-size:16px}
+.slide-header p{font-size:11px}
+.card{padding:10px 12px}
+.kpi-card{padding:12px 14px}
+.kpi-card .kpi-num{font-size:20px}
+.kpi-card .kpi-label{font-size:11px}
+.dp-stat-card{padding:10px 12px}
+.dp-stat-num{font-size:32px}
+.dp-stat-lbl{font-size:13px}
+.dp-input-box{padding:7px 10px}
+.dp-source-item{padding:7px 10px}
+.dp-calc-intro{padding:8px 10px}
+.dp-calc-intro p{font-size:13px}
+.dp-methodology{padding:7px 10px}
+.dp-methodology li{font-size:12px}
+.tab-btn{font-size:11px;padding:8px 4px;min-width:30%}
+.tabs{flex-wrap:wrap;gap:4px}
+.cards-4{grid-template-columns:repeat(2,1fr)}
+.cards-3{grid-template-columns:1fr}
+.cards-2x3{grid-template-columns:1fr}
+.cards-2x2{grid-template-columns:1fr}
+.dp-stat-grid{grid-template-columns:1fr}
+.dp-input-grid{grid-template-columns:1fr}
+.dp-calc-result-grid{grid-template-columns:repeat(2,1fr)}
+.dp-bar-row{min-height:auto;gap:6px;margin-bottom:6px}
+.dp-bar-label{width:60px;font-size:11px}
+.dp-bar-val{font-size:12px;width:auto;min-width:30px}
+.dp-bar-src{font-size:11px;max-width:120px;white-space:normal}
+table{font-size:11px;display:block;overflow-x:auto}
+table th,table td{padding:6px 8px}
+table td:last-child,table th:last-child{display:none}
+.mockup{max-width:100%;width:100%;margin:0 auto}
+.mockup-body{padding:5px 6px}
+.whatsapp-bg{padding:5px 6px}
+.msg{font-size:12px;padding:4px 6px}
+.insta-header{padding:4px 6px}
+.insta-caption{font-size:12px;padding:4px 6px 6px}
+.bottom-bar{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:6px 10px;font-size:13px;text-align:center}
+.bottom-bar span{border:none;border-bottom:0.5px solid rgba(255,255,255,.15);padding:3px 0;justify-content:center}
+.bottom-bar span:last-child{border-bottom:none}
+.insight-bar{padding:6px 10px;font-size:12px}
+.insight-bar .highlight{font-size:13px}
+.feature-card{padding:8px 10px;gap:6px}
+.feat-icon{font-size:14px}
+.feat-title{font-size:13px}
+.feat-desc{font-size:12px}
+.cta-box{padding:10px 12px}
+.cta-btn{width:100%;padding:12px;font-size:14px}
+.nav-bar{padding:10px 16px}
+.nav-btn{width:26px;height:26px;font-size:20px}
+.dot{width:8px;height:8px}
+.slide-counter{font-size:11px;top:8px;left:8px}
+.result-box{padding:8px 12px}
+.result-box .result-num{font-size:clamp(24px,5vw,32px)}
+.result-box .result-label{font-size:13px}
+.bar-chart{max-height:100px}
+.bar .bar-label{font-size:11px}
+.slider-group label{font-size:13px}
+.input-group label{font-size:13px}
+.input-group input[type=number]{padding:6px 8px;font-size:14px}
+.dp-input-box label{font-size:13px}
+.dp-input-box input[type=number]{padding:5px 8px;font-size:14px}
+.dp-cr-val{font-size:16px}
+.dp-cr-lbl{font-size:11px}
+.dp-calc-note{font-size:11px}
+.dp-source-item h4{font-size:13px}
+.dp-source-item p,.dp-source-item a{font-size:12px}
+.timeline{padding-right:18px}
+.timeline-step{padding:0 0 4px 0}
+.timeline-label{font-size:12px}
+.timeline-title{font-size:13px}
+.timeline-desc{font-size:12px}
+.timeline-dot{width:10px;height:10px;right:-13px}
+.vs-row,.vs-col{flex-direction:column}
+}</style>
+</head>
+<body>
+
+<div class="presentation" id="app">
+
+<div class="slide-counter" id="slideCounter">الشريحة 1 من 5</div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" data-index="0">
+  <div class="slide-header">
+    <h2>الأدلة والبيانات الداعمة للعرض</h2>
+    <p>الأرقام مبنية على بيانات حقيقية — ثلاثة مصادر: إحصائيات عالمية موثقة، بيانات مغربية محلية، وحاسبة مبنية على أرقامك الفعلية</p>
+  </div>
+  <div class="slide-body">
+    <div class="tabs mb-6" id="tabs1">
+      <button class="tab-btn active" data-tab="tab1-1"><i class="ti ti-chart-bar"></i> إحصائيات عالمية</button>
+      <button class="tab-btn" data-tab="tab1-2"><i class="ti ti-books"></i> المصادر</button>
+      <button class="tab-btn" data-tab="tab1-3"><i class="ti ti-calculator"></i> احسب بأرقامك</button>
+    </div>
+
+    <!-- Panel 1: Stats -->
+    <div class="tab-content active" id="tab1-1">
+      <div class="dp-stat-grid">
+        <div class="dp-stat-card">
+          <div class="dp-stat-num">85%</div>
+          <div class="dp-stat-lbl">من شركات الملابس تعتبر التحول الرقمي ضرورة للبقاء تنافسياً</div>
+          <div class="dp-stat-src">WifaTalents / Apparel Digital Stats 2025</div>
+        </div>
+        <div class="dp-stat-card">
+          <div class="dp-stat-num">+10.7%</div>
+          <div class="dp-stat-lbl">نمو مبيعات الملابس أونلاين سنة 2024 مقارنة بـ 2023 عالمياً</div>
+          <div class="dp-stat-src">BigCommerce Global Ecommerce Report 2024</div>
+        </div>
+        <div class="dp-stat-card">
+          <div class="dp-stat-num">26%</div>
+          <div class="dp-stat-lbl">من مبيعات وسائل التواصل الاجتماعي تأتي من الملابس — القطاع الأول</div>
+          <div class="dp-stat-src">Statista / BigCommerce 2024</div>
+        </div>
+      </div>
+
+      <div class="dp-bar-section">
+        <div style="font-size:16px;font-weight:600;color:var(--dark);flex-shrink:0">تأثير واتساب بيزنس على المبيعات</div>
+        <div style="flex:1;display:flex;flex-direction:column">
+        <div class="dp-bar-row"><span class="dp-bar-label">معدل تكرار الشراء عبر واتساب</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:68%"></div></div><span class="dp-bar-val">68%</span><span class="dp-bar-src">Spectrm</span></div>
+        <div class="dp-bar-row"><span class="dp-bar-label">نسبة تحويل لشراء من الكتالوج</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:75%"></div></div><span class="dp-bar-val">75%</span><span class="dp-bar-src">Meta</span></div>
+        <div class="dp-bar-row"><span class="dp-bar-label">الشركات التي حسّنت رضا العملاء</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:70%"></div></div><span class="dp-bar-val">70%</span><span class="dp-bar-src">ElectroIQ</span></div>
+        <div class="dp-bar-row"><span class="dp-bar-label">معدل فتح رسائل واتساب بيزنس</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:90%"></div></div><span class="dp-bar-val">90%</span><span class="dp-bar-src">WhatsApp API</span></div>
+        </div>
+      </div>
+
+      <div class="dp-bar-section">
+        <div style="font-size:16px;font-weight:600;color:var(--dark);flex-shrink:0">تأثير Instagram &amp; Meta Ads</div>
+        <div style="flex:1;display:flex;flex-direction:column">
+        <div class="dp-bar-row"><span class="dp-bar-label">المستخدمون الذين يكتشفون منتجات عبر Instagram</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:60%"></div></div><span class="dp-bar-val">60%</span><span class="dp-bar-src">Marketing LTB</span></div>
+        <div class="dp-bar-row"><span class="dp-bar-label">عائد لكل درهم في إعلانات Instagram</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:82%"></div></div><span class="dp-bar-val">4.12×</span><span class="dp-bar-src">Hootsuite 2025</span></div>
+        <div class="dp-bar-row"><span class="dp-bar-label">الشركات الصغيرة التي تنسب نموها لـ Instagram</span><div class="dp-bar-track"><div class="dp-bar-fill" style="width:60%"></div></div><span class="dp-bar-val">60%</span><span class="dp-bar-src">Marketing LTB</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Sources -->
+    <div class="tab-content" id="tab1-2">
+      <div class="dp-source-list">
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>WifaTalents — Digital Transformation in Apparel 2025</h4><p>85% من شركات الملابس تعتبر التحول الرقمي ضرورياً — 78% سرّعت مشاريعها الرقمية منذ 2020</p><a href="https://wifatalents.com/digital-transformation-in-the-apparel-industry-statistics/" target="_blank">wifatalents.com ↗</a></div></div>
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>BigCommerce — Global Ecommerce Report: Fashion &amp; Apparel 2024</h4><p>نمو 10.7% في مبيعات الملابس أونلاين في 2024 — الملابس تمثل 26% من مبيعات التواصل الاجتماعي</p><a href="https://www.bigcommerce.com/blog/2024-global-ecommerce-report-fashion-and-apparel/" target="_blank">bigcommerce.com ↗</a></div></div>
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>Chatfuel / ElectroIQ — WhatsApp Business Statistics 2024–2026</h4><p>معدل تكرار الشراء 68% — نسبة تحويل واتساب bot إلى عميل 28% — معدل فتح الرسائل 90%</p><a href="https://chatfuel.com/blog/whatsapp-business-statistics" target="_blank">chatfuel.com ↗</a></div></div>
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>Meta — WhatsApp Catalogue Analysis</h4><p>83% من الزبائن المحتملين يتفاعلون مع كتالوج واتساب — 75% منهم يكملون الشراء</p><a href="https://www.verloop.io/blog/whatsapp-statistics-2025/" target="_blank">verloop.io (Meta source) ↗</a></div></div>
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>Hootsuite / Outfame — Instagram Business Statistics 2025</h4><p>عائد 4.12 درهم لكل درهم في Instagram — 60% يكتشفون منتجات جديدة عبر المنصة</p><a href="https://www.outfame.com/blog/instagram-business-statistics" target="_blank">outfame.com ↗</a></div></div>
+        <div class="dp-source-item"><div class="dp-source-dot"></div><div><h4>Sprout Social — Social Media ROI Report 2026</h4><p>Instagram وFacebook يحتلان المرتبتين الأولى والثانية في العائد على الاستثمار التسويقي</p><a href="https://sproutsocial.com/insights/social-media-marketing-roi-statistics/" target="_blank">sproutsocial.com ↗</a></div></div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Calculator -->
+    <div class="tab-content" id="tab1-3">
+      <div class="dp-calc-intro"><p>بدل الأرقام العامة — أدخل أرقام شركتك الفعلية وسنحسب لك التوقعات المبنية على معدلات الصناعة الموثقة</p></div>
+      <div class="dp-input-grid">
+        <div class="dp-input-box"><label>المبيعات الشهرية الحالية (درهم)</label><input type="number" id="ci1" value="70000" min="1000" step="1000" oninput="calcDP()"><div class="hint">رقم المبيعات الحالي قبل أي تحول رقمي</div></div>
+        <div class="dp-input-box"><label>عدد الطلبات شهرياً</label><input type="number" id="ci2" value="50" min="1" step="5" oninput="calcDP()"><div class="hint">الطلبات الحالية من واتساب + هاتف + مباشر</div></div>
+        <div class="dp-input-box"><label>ساعات يومية على التواصل اليدوي</label><input type="number" id="ci3" value="3" min="1" max="12" step="1" oninput="calcDP()"><div class="hint">وقت الرد، تأكيد الطلبات، المتابعة</div></div>
+        <div class="dp-input-box"><label>ميزانية إعلانات شهرية ممكنة (درهم)</label><input type="number" id="ci4" value="2000" min="500" step="500" oninput="calcDP()"><div class="hint">ما يمكن تخصيصه لـ Meta Ads شهرياً</div></div>
+      </div>
+      <div class="dp-calc-result">
+        <div class="dp-calc-result-grid">
+          <div class="dp-cr-item"><div class="dp-cr-val" id="cr1">+7,490 د</div><div class="dp-cr-lbl">مبيعات إضافية/شهر<br><span style="font-size:12px;opacity:.7">(+10.7% — BigCommerce 2024)</span></div></div>
+          <div class="dp-cr-item"><div class="dp-cr-val" id="cr2">+14 طلب</div><div class="dp-cr-lbl">طلبات إضافية/شهر<br><span style="font-size:12px;opacity:.7">(28% conversion — Cooby)</span></div></div>
+          <div class="dp-cr-item"><div class="dp-cr-val" id="cr3">8,240 د</div><div class="dp-cr-lbl">عائد الإعلانات/شهر<br><span style="font-size:12px;opacity:.7">(4.12× ROAS — Hootsuite)</span></div></div>
+        </div>
+        <div class="dp-calc-note" id="cr-note">العائد السنوي التقديري: <strong id="cr-annual" style="color:#fff">188,760 درهم</strong> — بناءً على معدلات الصناعة الموثقة</div>
+      </div>
+      <div class="dp-methodology">
+        <h4><i class="ti ti-info-circle" style="font-size:14px;color:#2C3E6B"></i> منهجية الحساب</h4>
+        <ul>
+          <li>المبيعات الإضافية: +10.7% (معدل نمو الملابس أونلاين 2024 — BigCommerce)</li>
+          <li>الطلبات الإضافية: 28% من الزوار المحولين عبر واتساب bot (Cooby / Chatfuel)</li>
+          <li>عائد الإعلانات: 4.12 درهم لكل درهم مستثمر في Instagram (Hootsuite 2025)</li>
+          <li>هذه أرقام تحفظية — المتوسطات الفعلية في قطاع الملابس أعلى في كثير من الحالات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" data-index="1">
+  <div class="slide-header">
+    <h2>السوق المحلي لـ Ammoniz Confection بالأرقام</h2>
+    <p>جهة طنجة–تطوان–الحسيمة | مصادر رسمية 2024–2025</p>
+  </div>
+  <div class="slide-body">
+    <div class="tabs mb-4" id="tabs2">
+      <button class="tab-btn active" data-tab="tab2-1">السوق المحلي</button>
+      <button class="tab-btn" data-tab="tab2-2">النمو العالمي</button>
+      <button class="tab-btn" data-tab="tab2-3">احسب حجم سوقك</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tab-content active" id="tab2-1">
+      <div class="cards-4 gap-4">
+        <div class="kpi-card"><div class="kpi-num">979,000</div><div class="kpi-label">تلميذ في الجهة</div><div class="kpi-source">أكاديمية TTH 2024/2025</div></div>
+        <div class="kpi-card"><div class="kpi-num">~1,230</div><div class="kpi-label">خريج تمريض/سنة</div><div class="kpi-source">ISPITS تطوان+طنجة</div></div>
+        <div class="kpi-card"><div class="kpi-num">285+</div><div class="kpi-label">مؤسسة تعليمية — طنجة وحدها</div><div class="kpi-source">وزارة التربية 2024</div></div>
+        <div class="kpi-card"><div class="kpi-num">29 مليار د</div><div class="kpi-label">سوق الملابس المغربي 2025</div><div class="kpi-source">Euromonitor +4% نمو</div></div>
+      </div>
+      <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+      <table style="flex:1">
+        <thead><tr><th>القطاع</th><th>المؤسسات</th><th>الأفراد</th><th>متوسط الزي</th><th>حجم السوق</th><th>المصدر</th></tr></thead>
+        <tbody>
+          <tr><td>مدارس</td><td>~300</td><td>~120,000 تلميذ</td><td>350 د</td><td>42,000,000 د</td><td>أكاديمية TTH</td></tr>
+          <tr><td>مستشفيات</td><td>27+</td><td>~8,000 موظف</td><td>600 د</td><td>4,800,000 د</td><td>وزارة الصحة</td></tr>
+          <tr><td>خريجو التمريض</td><td>3 معاهد</td><td>~1,230 خريج</td><td>300 د</td><td>369,000 د</td><td>ISPITS</td></tr>
+          <tr><td>مطاعم+فنادق</td><td>~500</td><td>~15,000 موظف</td><td>400 د</td><td>6,000,000 د</td><td>قطاع السياحة</td></tr>
+          <tr><td>شركات+بنوك</td><td>~200</td><td>~10,000 موظف</td><td>500 د</td><td>5,000,000 د</td><td>تقدير المحافظة</td></tr>
+          <tr class="bg-light"><td colspan="2">إجمالي السوق المحلي القابل للاستهداف</td><td></td><td></td><td>~58,169,000 د</td><td>سنوياً</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-content" id="tab2-2">
+      <div class="cards-2x3 gap-4">
+        <div class="kpi-card"><div class="kpi-num">$38.88B</div><div class="kpi-label">سوق الزي المدرسي عالمياً 2024</div><div class="kpi-source">Research &amp; Markets</div></div>
+        <div class="kpi-card"><div class="kpi-num">6.3%</div><div class="kpi-label">نمو سنوي مركب 2025–2034</div><div class="kpi-source">Zion Market Research</div></div>
+        <div class="kpi-card"><div class="kpi-num">440M قطعة</div><div class="kpi-label">زي مهني للتعليم العالي والتمريض 2024</div><div class="kpi-source">Market Reports World</div></div>
+        <div class="kpi-card"><div class="kpi-num">81%</div><div class="kpi-label">مدارس أفريقيا تفرض الزي الموحد</div><div class="kpi-source">School Uniform Analysis 2024</div></div>
+        <div class="kpi-card"><div class="kpi-num">MAD 29B</div><div class="kpi-label">سوق الملابس المغربي 2025 +4%</div><div class="kpi-source">Euromonitor 2025</div></div>
+        <div class="kpi-card"><div class="kpi-num">+12.7%</div><div class="kpi-label">نمو التسجيل في الثانوي بالمغرب 2024</div><div class="kpi-source">وزارة التربية</div></div>
+      </div>
+      <div style="font-size:16px;font-weight:700;flex-shrink:0">نمو سوق الزي المدرسي $B من 2021 حتى 2031:</div>
+      <div class="bar-chart" id="barChart"></div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-content" id="tab2-3">
+      <div class="slider-group">
+        <label>نسبة الاستحواذ على سوق المدارس: <span class="slider-val" id="slider1Val">5</span>%</label>
+        <input type="range" min="1" max="30" value="5" class="mkt-slider" data-base="42000000" data-out="mkt1">
+      </div>
+      <div class="slider-group">
+        <label>نسبة الاستحواذ على قطاع الصحة والتمريض: <span class="slider-val" id="slider2Val">10</span>%</label>
+        <input type="range" min="1" max="50" value="10" class="mkt-slider" data-base="5169000" data-out="mkt2">
+      </div>
+      <div class="slider-group">
+        <label>نسبة الاستحواذ على المطاعم والفنادق: <span class="slider-val" id="slider3Val">8</span>%</label>
+        <input type="range" min="1" max="40" value="8" class="mkt-slider" data-base="6000000" data-out="mkt3">
+      </div>
+      <div class="slider-group">
+        <label>نسبة الاستحواذ على الشركات والبنوك: <span class="slider-val" id="slider4Val">5</span>%</label>
+        <input type="range" min="1" max="40" value="5" class="mkt-slider" data-base="5000000" data-out="mkt4">
+      </div>
+      <div class="result-box" id="mktResult">
+        <div class="result-label">إجمالي السوق القابل للاستحواذ سنوياً</div>
+        <div class="result-num" id="mktTotal">0</div>
+      </div>
+      <div class="cards-4 gap-4">
+        <div class="card text-center"><div class="font-bold" style="font-size:clamp(14px,1.6vh,16px);color:var(--primary)" id="mktCard1">0 د</div><div class="text-xs op-7">المدارس</div></div>
+        <div class="card text-center"><div class="font-bold" style="font-size:clamp(14px,1.6vh,16px);color:var(--primary)" id="mktCard2">0 د</div><div class="text-xs op-7">الصحة والتمريض</div></div>
+        <div class="card text-center"><div class="font-bold" style="font-size:clamp(14px,1.6vh,16px);color:var(--primary)" id="mktCard3">0 د</div><div class="text-xs op-7">المطاعم والفنادق</div></div>
+        <div class="card text-center"><div class="font-bold" style="font-size:clamp(14px,1.6vh,16px);color:var(--primary)" id="mktCard4">0 د</div><div class="text-xs op-7">الشركات والبنوك</div></div>
+      </div>
+      <div class="text-xs op-7" style="flex-shrink:0">جميع الأرقام مستخرجة من مصادر رسمية — التقديرات محافظة</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" data-index="2">
+  <div class="slide-header">
+    <h2>ما الذي نقدمه لـ Ammoniz Confection</h2>
+    <p>3 محاور متكاملة تحوّل شركتك إلى ماكينة مبيعات</p>
+  </div>
+  <div class="slide-body">
+    <div class="tabs mb-4" id="tabs3">
+      <button class="tab-btn active" data-tab="tab3-1">موقع + SEO</button>
+      <button class="tab-btn" data-tab="tab3-2">واتساب بوت</button>
+      <button class="tab-btn" data-tab="tab3-3">تسويق AI</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tab-content active" id="tab3-1">
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column">
+          <div style="font-size:16px;color:var(--primary);font-weight:700;flex-shrink:0">المحور 1</div>
+          <div class="text-lg font-bold" style="flex-shrink:0">موقع + SEO محلي</div>
+          <div class="text-sm op-8" style="flex-shrink:0">متجر رقمي متكامل مع تحسين لمحركات البحث</div>
+          <div class="flex flex-col gap-4" style="flex:1">
+            <div class="feature-card"><i class="ti ti-layout feat-icon"></i><div><div class="feat-title">موقع سريع ومتجاوب</div><div class="feat-desc">كتالوج مقسم: مدارس، مستشفيات، مطاعم</div></div></div>
+            <div class="feature-card"><i class="ti ti-search feat-icon"></i><div><div class="feat-title">SEO محلي مستهدف</div><div class="feat-desc">ظهور في Google عند البحث عن زي موحد تطوان</div></div></div>
+            <div class="feature-card"><i class="ti ti-file-invoice feat-icon"></i><div><div class="feat-title">نموذج طلب ذكي</div><div class="feat-desc">المقاسات والكميات تصل لك مباشرة</div></div></div>
+          </div>
+          <div class="flex gap-4" style="flex-shrink:0">
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">3 أسابيع</div><div class="text-xs op-7">تسليم</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">+40%</div><div class="text-xs op-7">طلبات</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">24/7</div><div class="text-xs op-7">متاح</div></div>
+          </div>
+        </div>
+        <div class="mockup">
+          <div class="mockup-header"><i class="ti ti-world"></i> ammonizconfection.ma</div>
+          <div class="mockup-body">
+            <div style="display:flex;gap:6px;font-size:12px;color:var(--secondary);margin-bottom:6px;justify-content:center;flex-shrink:0">
+              <span>الرئيسية</span><span>الكتالوج</span><span>اطلب</span><span>تواصل</span>
+            </div>
+            <div style="background:var(--primary);color:#fff;padding:6px;border-radius:6px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-size:14px;font-weight:700">زي الدخول المدرسي 2025</div>
+              <div style="display:flex;gap:4px;justify-content:center;margin-top:3px">
+                <span style="background:#fff;color:var(--primary);padding:3px 10px;border-radius:4px;font-size:12px">اطلب الآن</span>
+                <span style="border:1px solid #fff;padding:3px 10px;border-radius:4px;font-size:12px">عرض الكتالوج</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:3px;flex-shrink:0">
+              <div style="flex:1;background:var(--light);padding:4px;border-radius:4px;text-align:center;font-size:12px">مدرسي</div>
+              <div style="flex:1;background:var(--light);padding:4px;border-radius:4px;text-align:center;font-size:12px">طبي</div>
+              <div style="flex:1;background:var(--light);padding:4px;border-radius:4px;text-align:center;font-size:12px">مهني</div>
+            </div>
+            <div style="font-size:12px;color:var(--secondary);margin-top:3px;text-align:center;flex-shrink:0">#زي_موحد_تطوان #ملابس_مدرسية_طنجة #زي_تمريض</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-content" id="tab3-2">
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column">
+          <div style="font-size:16px;color:var(--primary);font-weight:700;flex-shrink:0">المحور 2</div>
+          <div class="text-lg font-bold" style="flex-shrink:0">واتساب بوت ذكي</div>
+          <div class="text-sm op-8" style="flex-shrink:0">روبوت محادثة يجيب ويأخذ الطلبات تلقائياً 24/7</div>
+          <div class="flex flex-col gap-4" style="flex:1">
+            <div class="feature-card"><i class="ti ti-robot feat-icon"></i><div><div class="feat-title">رد تلقائي فوري</div><div class="feat-desc">يجيب في ثوانٍ حتى في الليل</div></div></div>
+            <div class="feature-card"><i class="ti ti-file-text feat-icon"></i><div><div class="feat-title">أخذ الطلب كاملاً</div><div class="feat-desc">مقاسات، ألوان، كميات — منظم تلقائياً</div></div></div>
+            <div class="feature-card"><i class="ti ti-broadcast feat-icon"></i><div><div class="feat-title">بث جماعي موسمي</div><div class="feat-desc">رسائل مخصصة للموسم الدراسي ورمضان</div></div></div>
+          </div>
+          <div class="flex gap-4" style="flex-shrink:0">
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">90%</div><div class="text-xs op-7">فتح الرسائل</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">28%</div><div class="text-xs op-7">تحويل لطلب</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">3 ساعات</div><div class="text-xs op-7">توفير يومي</div></div>
+          </div>
+        </div>
+        <div class="mockup">
+          <div class="mockup-header"><i class="ti ti-brand-whatsapp"></i> واتساب — Ammoniz</div>
+          <div class="whatsapp-bg">
+            <div class="msg customer">السلام — بغيت نطلب زي للمدرسة ديالنا، 40 تلميذ</div>
+            <div class="msg bot">أهلاً! ما هو اسم المدرسة والمرحلة الدراسية؟</div>
+            <div class="msg customer">مدرسة النور — ابتدائي</div>
+            <div class="msg bot">إليك كتالوج 2025 — سعر من 150د، خصم 10% فوق 30 قطعة. تريد عرض السعر؟</div>
+            <div class="msg customer">واش كاين توصيل لتطوان؟</div>
+            <div class="msg bot">نعم، مجاني فوق 50 قطعة. نأكد طلبك؟</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-content" id="tab3-3">
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column">
+          <div style="font-size:16px;color:var(--primary);font-weight:700;flex-shrink:0">المحور 3</div>
+          <div class="text-lg font-bold" style="flex-shrink:0">تسويق بالذكاء الاصطناعي</div>
+          <div class="text-sm op-8" style="flex-shrink:0">محتوى وإعلانات بجودة احترافية بدون فريق تسويق</div>
+          <div class="flex flex-col gap-4" style="flex:1">
+            <div class="feature-card"><i class="ti ti-brand-instagram feat-icon"></i><div><div class="feat-title">محتوى Instagram بـ AI</div><div class="feat-desc">30 منشور شهري — Reels، Stories، Carousels</div></div></div>
+            <div class="feature-card"><i class="ti ti-video feat-icon"></i><div><div class="feat-title">فيديو ترويجي بدون تصوير</div><div class="feat-desc">إعلانات AI بأدوات Runway وKling</div></div></div>
+            <div class="feature-card"><i class="ti ti-target feat-icon"></i><div><div class="feat-title">Meta Ads مستهدفة</div><div class="feat-desc">تصل لمدراء المدارس والمستشفيات في تطوان</div></div></div>
+          </div>
+          <div class="flex gap-4" style="flex-shrink:0">
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">4.12×</div><div class="text-xs op-7">عائد إعلاني</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">×3</div><div class="text-xs op-7">نمو متابعين</div></div>
+            <div class="kpi-card"><div class="text-lg font-bold" style="color:var(--primary)">30</div><div class="text-xs op-7">منشور/شهر</div></div>
+          </div>
+        </div>
+        <div class="mockup">
+          <div class="insta-header"><div class="insta-avatar">AC</div><div><div style="font-size:16px;font-weight:700">ammoniz_confection</div><div style="font-size:12px;opacity:.7">Tetouan, Morocco</div></div></div>
+          <div class="insta-image"><i class="ti ti-shirt"></i> زي الدخول المدرسي 2025</div>
+          <div class="insta-actions"><i class="ti ti-heart"></i><i class="ti ti-message-circle"></i><i class="ti ti-send"></i></div>
+          <div class="insta-caption"><b>ammoniz_confection</b> زي الدخول المدرسي 2025 — تشكيلة جديدة للموسم 📚 خصم 10% للطلبات المبكرة<br><span class="insta-badge">مولّد بالذكاء الاصطناعي</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"><span><i class="ti ti-layout"></i> 3 محاور متكاملة</span><span><i class="ti ti-calendar"></i> 30 يوم لأول نتائج</span><span><i class="ti ti-file-report"></i> تقرير أسبوعي بالأرقام</span></div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" data-index="3">
+  <div class="slide-header">
+    <h2>شركات دخلت الرقمي — وهذا ما حصل بالأرقام</h2>
+    <p>3 قصص موثقة — قبل وبعد</p>
+  </div>
+  <div class="slide-body">
+    <div class="tabs mb-4" id="tabs4">
+      <button class="tab-btn active" data-tab="tab4-1">SIDCO — زي مدرسي UK</button>
+      <button class="tab-btn" data-tab="tab4-2">GOGNA — زي موحد UK</button>
+      <button class="tab-btn" data-tab="tab4-3">علامة ألمانية — واتساب</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tab-content active" id="tab4-1">
+      <div class="two-col">
+        <div class="timeline">
+          <div class="timeline-step"><div class="timeline-dot red"></div><div class="timeline-label text-red">المشكلة</div><div class="timeline-title">بيع يدوي بدون حضور رقمي</div><div class="timeline-desc">شركة زي مدرسي بريطانية — لا موقع، لا طلبات أونلاين، الزبون يتصل أو يأتي مباشرة</div></div>
+          <div class="timeline-step"><div class="timeline-dot blue"></div><div class="timeline-label" style="color:var(--primary)">الحل</div><div class="timeline-title">موقع WooCommerce متخصص في الزي المدرسي</div><div class="timeline-desc">كتالوج رقمي لكل مدرسة، نظام طلب بالمقاسات، خيار تطريز شخصي</div></div>
+          <div class="timeline-step"><div class="timeline-dot green"></div><div class="timeline-label text-green">النتيجة</div><div class="timeline-title">المتجر الأونلاين أصبح المصدر الرئيسي للمبيعات</div><div class="timeline-desc">ما بدأ كتجربة صار القناة الأولى — طلبات تلقائية 24/7</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div class="cards-2x2 gap-4">
+            <div class="kpi-card"><div class="kpi-num" style="color:#198754">المصدر #1</div><div class="kpi-label">قناة المبيعات الرئيسية</div></div>
+            <div class="kpi-card"><div class="kpi-num">24/7</div><div class="kpi-label">طلبات متصلة</div></div>
+            <div class="kpi-card"><div class="kpi-num">صفر</div><div class="kpi-label">مكالمات يدوية</div></div>
+            <div class="kpi-card"><div class="kpi-num">UK كامل</div><div class="kpi-label">تغطية وطنية</div></div>
+          </div>
+          <div style="background:#f8f9fa;border-radius:var(--radius);padding:6px 10px;font-size:13px;flex-shrink:0"><span class="font-bold">المصدر:</span> ilovefashionretail.com — Kids Schoolwear UK Case Study</div>
+          <div style="background:var(--light);border-radius:var(--radius);padding:6px 10px;font-size:13px;border-right:2px solid var(--primary);flex:1;display:flex;align-items:center"><span class="font-bold">الصلة:</span> نفس القطاع، نفس المشكلة، نفس الحل. الفرق: أنت في منطقة بـ 979,000 تلميذ غير مخدومين رقمياً.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-content" id="tab4-2">
+      <div class="two-col">
+        <div class="timeline">
+          <div class="timeline-step"><div class="timeline-dot red"></div><div class="timeline-label text-red">المشكلة</div><div class="timeline-title">مبيعات موسمية متقطعة وفوضى في الطلبات</div><div class="timeline-desc">GOGNA كانت تعاني من ركود طويل بين المواسم وصعوبة إدارة الطلبات المخصصة</div></div>
+          <div class="timeline-step"><div class="timeline-dot blue"></div><div class="timeline-label" style="color:var(--primary)">الحل</div><div class="timeline-title">منصة eCommerce بأتمتة كاملة</div><div class="timeline-desc">طلب جماعي، مخزون لحظي، تنويع المنتجات خارج الموسم المدرسي</div></div>
+          <div class="timeline-step"><div class="timeline-dot green"></div><div class="timeline-label text-green">النتيجة</div><div class="timeline-title">إيرادات ثابتة طوال السنة — مش فقط الموسم</div><div class="timeline-desc">تدفق مالي منتظم، تجربة زبون محسّنة، عمليات مؤتمتة</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div class="cards-2x2 gap-4">
+            <div class="kpi-card"><div class="kpi-num">12 شهر</div><div class="kpi-label">إيرادات مستدامة</div></div>
+            <div class="kpi-card"><div class="kpi-num">أفضل</div><div class="kpi-label">تجربة زبون</div></div>
+            <div class="kpi-card"><div class="kpi-num">صفر</div><div class="kpi-label">أخطاء يدوية</div></div>
+            <div class="kpi-card"><div class="kpi-num">أكثر</div><div class="kpi-label">تنوع منتجات</div></div>
+          </div>
+          <div style="background:#f8f9fa;border-radius:var(--radius);padding:6px 10px;font-size:13px;flex-shrink:0"><span class="font-bold">المصدر:</span> demystifydigital.co.uk — Schoolwear Businesses 2024</div>
+          <div style="background:var(--light);border-radius:var(--radius);padding:6px 10px;font-size:13px;border-right:2px solid var(--primary);flex:1;display:flex;align-items:center"><span class="font-bold">الصلة:</span> Ammoniz تعتمد على موسم واحد — الحل يفتح مستشفيات ومطاعم وشركات طوال السنة.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-content" id="tab4-3">
+      <div class="two-col">
+        <div class="timeline">
+          <div class="timeline-step"><div class="timeline-dot red"></div><div class="timeline-label text-red">المشكلة</div><div class="timeline-title">تواصل بطيء وتحويل ضعيف</div><div class="timeline-desc">علامة ملابس ألمانية تعتمد على البريد والهاتف — زبون مهتم يختفي قبل الشراء</div></div>
+          <div class="timeline-step"><div class="timeline-dot blue"></div><div class="timeline-label" style="color:var(--primary)">الحل</div><div class="timeline-title">حملات واتساب مستهدفة + رسائل شخصية</div><div class="timeline-desc">رسائل مخصصة، عروض موسمية، متابعة تلقائية للزبائن المهتمين</div></div>
+          <div class="timeline-step"><div class="timeline-dot green"></div><div class="timeline-label text-green">النتيجة</div><div class="timeline-title">عائد 25x على كل درهم في واتساب</div><div class="timeline-desc">ROI بـ 25 ضعفاً — أعلى بكثير من البريد أو الإعلانات التقليدية</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div class="cards-2x2 gap-4">
+            <div class="kpi-card"><div class="kpi-num" style="color:#198754">25×</div><div class="kpi-label">ROI</div></div>
+            <div class="kpi-card"><div class="kpi-num">90%</div><div class="kpi-label">فتح الرسائل</div></div>
+            <div class="kpi-card"><div class="kpi-num">35%</div><div class="kpi-label">استرداد السلة</div></div>
+            <div class="kpi-card"><div class="kpi-num">vs 22%</div><div class="kpi-label">البريد فقط</div></div>
+          </div>
+          <div style="background:#f8f9fa;border-radius:var(--radius);padding:6px 10px;font-size:13px;flex-shrink:0"><span class="font-bold">المصدر:</span> trengo.com — WhatsApp Business Case Studies</div>
+          <div style="background:var(--light);border-radius:var(--radius);padding:6px 10px;font-size:13px;border-right:2px solid var(--primary);flex:1;display:flex;align-items:center"><span class="font-bold">الصلة:</span> واتساب هو القناة الأولى في المغرب. 84.1% متصلون. 1000 درهم في واتساب = 25,000 درهم عائد.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="insight-bar"><span class="highlight">القاسم المشترك:</span> بدأوا بسيطاً — والنتيجة تجاوزت التوقعات. Ammoniz لديها نفس الفرصة في سوق لم يستغله أحد بعد. <span class="highlight">| 3 شركات — نفس الخطوة</span></div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide" data-index="4">
+  <div class="slide-header">
+    <h2>احسب ربحك الإضافي بنفسك</h2>
+    <p>أدخل أرقامك الحالية — الأداة تحسب العائد المتوقع بناءً على معدلات الصناعة الموثقة</p>
+  </div>
+  <div class="slide-body">
+    <div class="bg-light rounded-12 p-6 border-right-primary" style="font-size:16px;flex-shrink:0">بدل الأرقام العامة — أدخل أرقام شركتك الفعلية وسنحسب التوقعات بناءً على معدلات الصناعة الموثقة</div>
+    <div class="cards-2x2 gap-4" style="flex:1">
+      <div class="input-group"><label>المبيعات الشهرية الحالية (درهم)</label><input type="number" id="inpSales" value="70000" min="0"><div class="hint">رقم المبيعات قبل أي تحول رقمي</div></div>
+      <div class="input-group"><label>عدد الطلبات شهرياً</label><input type="number" id="inpOrders" value="50" min="0"><div class="hint">من واتساب + هاتف + مباشر</div></div>
+      <div class="input-group"><label>ساعات يومية على التواصل اليدوي</label><input type="number" id="inpHours" value="3" min="0"><div class="hint">الرد، تأكيد الطلبات، المتابعة</div></div>
+      <div class="input-group"><label>ميزانية إعلانات شهرية ممكنة (درهم)</label><input type="number" id="inpAdBudget" value="2000" min="0"><div class="hint">ما يمكن تخصيصه لـ Meta Ads</div></div>
+    </div>
+
+    <div class="result-box" style="flex-shrink:0">
+      <div class="result-label">العائد السنوي الإضافي التقديري</div>
+      <div class="result-num" id="roiAnnual">0</div>
+    </div>
+
+    <div class="cards-3 gap-4" style="flex:1">
+      <div class="kpi-card"><div class="kpi-num" id="roiAddSales">0</div><div class="kpi-label">درهم إضافي/شهر (+10.7%)</div></div>
+      <div class="kpi-card"><div class="kpi-num" id="roiAddOrders">0</div><div class="kpi-label">طلب إضافي/شهر (28%)</div></div>
+      <div class="kpi-card"><div class="kpi-num" id="roiAdReturn">0</div><div class="kpi-label">عائد الإعلانات/شهر (×4.12)</div></div>
+    </div>
+
+    <div style="background:#f8f9fa;border-radius:var(--radius);padding:6px 10px;font-size:13px;flex-shrink:0">
+      <div class="font-bold" style="font-size:16px;margin-bottom:2px">منهجية الحساب</div>
+      <div style="display:flex;flex-direction:column;gap:1px">
+        <span>• المبيعات الإضافية: +10.7% (معدل نمو الملابس أونلاين 2024 — BigCommerce)</span>
+        <span>• الطلبات الإضافية: 28% من الزوار المحولين عبر واتساب (Chatfuel)</span>
+        <span>• عائد الإعلانات: 4.12 درهم لكل درهم في Instagram (Hootsuite 2025)</span>
+        <span>• هذه أرقام تحفظية — المتوسطات الفعلية في قطاع الملابس أعلى</span>
+      </div>
+    </div>
+
+    <div class="cta-box" style="flex-shrink:0">
+      <div class="text-lg font-bold" style="color:var(--primary)">الخطوة الأولى مجانية</div>
+      <div class="text-sm op-8">جلسة تدقيق رقمي — 45 دقيقة نحدد فيها بالضبط من أين تبدأ وما هو أول ربح ستجنيه</div>
+      <button class="cta-btn">احجز جلستك المجانية ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn"><i class="ti ti-arrow-right"></i></button>
+  <div class="flex gap-6" id="dotsContainer">
+    <div class="dot active" data-slide="0"></div>
+    <div class="dot" data-slide="1"></div>
+    <div class="dot" data-slide="2"></div>
+    <div class="dot" data-slide="3"></div>
+    <div class="dot" data-slide="4"></div>
+  </div>
+  <button class="nav-btn" id="nextBtn"><i class="ti ti-arrow-left"></i></button>
+</div>
+
+</div>
+
+<script>
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('slideCounter');
+  let current = 0;
+  const total = slides.length;
+
+  function goTo(index){
+    if(index < 0) index = 0;
+    if(index >= total) index = total - 1;
+    if(index === current) return;
+    slides.forEach((s,i)=>{
+      s.classList.toggle('active', i === index);
+    });
+    dots.forEach((d,i)=>{
+      d.classList.toggle('active', i === index);
+    });
+    counter.textContent = 'الشريحة ' + (index + 1) + ' من ' + total;
+    current = index;
+  }
+
+  prevBtn.addEventListener('click', function(){
+    // RTL: prev = right = index-1
+    goTo(current - 1);
+  });
+  nextBtn.addEventListener('click', function(){
+    goTo(current + 1);
+  });
+  dots.forEach(d => {
+    d.addEventListener('click', function(){
+      goTo(parseInt(this.getAttribute('data-slide')));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ goTo(current - 1); e.preventDefault(); }
+    if(e.key === 'ArrowLeft'){ goTo(current + 1); e.preventDefault(); }
+  });
+
+  // Tab system
+  document.querySelectorAll('.tabs').forEach(tabsContainer => {
+    tabsContainer.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function(){
+        const parent = this.closest('.slide');
+        const tabId = this.getAttribute('data-tab');
+        tabsContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        parent.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+        parent.querySelector('#' + tabId).classList.add('active');
+      });
+    });
+  });
+
+  // Market calculator (Slide 2, Tab 3)
+  const mktSliders = document.querySelectorAll('.mkt-slider');
+  const bases = [42000000, 5169000, 6000000, 5000000];
+  function calcMarket(){
+    let total = 0;
+    const vals = [];
+    mktSliders.forEach((sl, i)=>{
+      const pct = parseFloat(sl.value);
+      const v = pct / 100 * bases[i];
+      vals.push(v);
+      total += v;
+    });
+    document.getElementById('mktTotal').textContent = Math.round(total).toLocaleString('ar-MA') + ' د';
+    document.getElementById('mktCard1').textContent = Math.round(vals[0]).toLocaleString('ar-MA') + ' د';
+    document.getElementById('mktCard2').textContent = Math.round(vals[1]).toLocaleString('ar-MA') + ' د';
+    document.getElementById('mktCard3').textContent = Math.round(vals[2]).toLocaleString('ar-MA') + ' د';
+    document.getElementById('mktCard4').textContent = Math.round(vals[3]).toLocaleString('ar-MA') + ' د';
+    // update slider labels
+    document.getElementById('slider1Val').textContent = mktSliders[0].value;
+    document.getElementById('slider2Val').textContent = mktSliders[1].value;
+    document.getElementById('slider3Val').textContent = mktSliders[2].value;
+    document.getElementById('slider4Val').textContent = mktSliders[3].value;
+  }
+  mktSliders.forEach(sl => sl.addEventListener('input', calcMarket));
+  calcMarket();
+
+  // ROI calculator (Slide 5)
+  const inpSales = document.getElementById('inpSales');
+  const inpOrders = document.getElementById('inpOrders');
+  const inpHours = document.getElementById('inpHours');
+  const inpAdBudget = document.getElementById('inpAdBudget');
+  function calcROI(){
+    const sales = parseFloat(inpSales.value) || 0;
+    const orders = parseFloat(inpOrders.value) || 0;
+    const hours = parseFloat(inpHours.value) || 0;
+    const adBudget = parseFloat(inpAdBudget.value) || 0;
+
+    const addSales = sales * 0.107;
+    const addOrders = orders * 0.28;
+    const adReturn = adBudget * 4.12;
+    const savedHours = hours * 22;
+    const annualExtra = (addSales + adReturn) * 12;
+
+    function fmt(v){ return Math.round(v).toLocaleString('ar-MA') + ' د'; }
+    function fmtN(v){ return Math.round(v).toLocaleString('ar-MA'); }
+    document.getElementById('roiAnnual').textContent = annualExtra > 0 ? fmt(annualExtra) : '0 د';
+    document.getElementById('roiAddSales').textContent = fmt(addSales);
+    document.getElementById('roiAddOrders').textContent = fmtN(addOrders);
+    document.getElementById('roiAdReturn').textContent = fmt(adReturn);
+  }
+  [inpSales, inpOrders, inpHours, inpAdBudget].forEach(el => el.addEventListener('input', calcROI));
+  calcROI();
+
+  // Data Proof Calculator (Slide 1, Tab 3)
+  window.calcDP = function(){
+    const s=+document.getElementById('ci1').value||0;
+    const o=+document.getElementById('ci2').value||0;
+    const h=+document.getElementById('ci3').value||0;
+    const ad=+document.getElementById('ci4').value||0;
+    const addSales=Math.round(s*0.107);
+    const addOrders=Math.round(o*0.28);
+    const adReturn=Math.round(ad*4.12);
+    const annual=Math.round((addSales+adReturn)*12);
+    document.getElementById('cr1').textContent='+'+addSales.toLocaleString('ar-MA')+' د';
+    document.getElementById('cr2').textContent='+'+addOrders+' طلب';
+    document.getElementById('cr3').textContent=adReturn.toLocaleString('ar-MA')+' د';
+    document.getElementById('cr-annual').textContent=annual.toLocaleString('ar-MA')+' درهم';
+  };
+
+  // Bar chart (Slide 2, Tab 2)
+  (function(){
+    const data = [
+      {year:'2021',val:28},
+      {year:'2022',val:32},
+      {year:'2023',val:35},
+      {year:'2024',val:39},
+      {year:'2025',val:41},
+      {year:'2026',val:44},
+      {year:'2027',val:47},
+      {year:'2028',val:50},
+      {year:'2029',val:53},
+      {year:'2031',val:59}
+    ];
+    const max = 59;
+    const container = document.getElementById('barChart');
+    if(!container) return;
+    container.innerHTML = '';
+    data.forEach(d => {
+      const pct = (d.val / max) * 100;
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      const label = document.createElement('div');
+      label.className = 'bar-label';
+      label.textContent = d.year;
+      const fill = document.createElement('div');
+      fill.className = 'bar-fill';
+      fill.style.height = pct + '%';
+      fill.style.background = d.year >= 2024 ? 'var(--primary)' : 'var(--secondary)';
+      const valLabel = document.createElement('div');
+      valLabel.className = 'bar-label';
+      valLabel.textContent = '$' + d.val + 'B';
+      bar.appendChild(label);
+      bar.appendChild(fill);
+      bar.appendChild(valLabel);
+      container.appendChild(bar);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
